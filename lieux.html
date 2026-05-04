@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Top Places in Taghazout | Tourist Guide</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* CSS variables */
+    :root {
+      --ocean-blue: #0077b6;
+      --ocean-light: #00b4d8;
+      --sand-beige: #f1e3d3;
+      --sand-dark: #d4a373;
+      --white: #ffffff;
+      --text-dark: #333333;
+      --text-light: #777777;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background-color: var(--white);
+      color: var(--text-dark);
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Navbar */
+    nav {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      background-color: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 5%;
+      transition: all 0.3s ease;
+    }
+
+    nav .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--ocean-blue);
+      text-decoration: none;
+      letter-spacing: 1px;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-weight: 600;
+      position: relative;
+      padding: 0.5rem 0;
+      transition: color 0.3s ease;
+    }
+
+    nav ul li a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background-color: var(--ocean-blue);
+      transition: width 0.3s ease;
+    }
+
+    nav ul li a:hover {
+      color: var(--ocean-blue);
+    }
+
+    nav ul li a:hover::after, nav ul li a.active::after {
+      width: 100%;
+    }
+
+    /* Small Header */
+    header.page-header {
+      background: var(--ocean-blue);
+      color: var(--white);
+      padding: 4rem 20px;
+      text-align: center;
+    }
+
+    header.page-header h1 {
+      font-size: 3rem;
+      margin-bottom: 0.5rem;
+      animation: fadeIn 1s ease-out;
+    }
+
+    header.page-header p {
+      font-size: 1.2rem;
+      font-weight: 300;
+      opacity: 0.9;
+      animation: fadeIn 1.5s ease-out;
+    }
+
+    /* Main Section */
+    main {
+      flex: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 4rem 2rem;
+      width: 100%;
+    }
+
+    section.table-container {
+      animation: slideUp 1s ease-out forwards;
+      opacity: 0;
+      overflow-x: auto; /* Responsive scrolling */
+      background: var(--white);
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+      padding: 2rem;
+    }
+
+    .table-container h2 {
+      margin-bottom: 2rem;
+      color: var(--ocean-blue);
+      font-size: 2rem;
+      text-align: center;
+    }
+
+    /* Table Styles */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 800px; /* Force minimum width for horizontal scroll mobile */
+    }
+
+    thead {
+      background-color: var(--ocean-blue);
+      color: var(--white);
+    }
+
+    th, td {
+      padding: 1.2rem;
+      text-align: left;
+      border-bottom: 1px solid #eeeeee;
+    }
+
+    th {
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+    }
+
+    tbody tr {
+      transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+
+    tbody tr:nth-child(even) {
+      background-color: #fcfcfc;
+    }
+
+    tbody tr:hover {
+      background-color: var(--sand-beige);
+      transform: scale(1.01);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+
+    td img {
+      width: 150px;
+      height: 100px;
+      object-fit: cover;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+    }
+
+    td img:hover {
+      transform: scale(1.05);
+    }
+
+    .place-name {
+      font-weight: 600;
+      color: var(--ocean-blue);
+      font-size: 1.1rem;
+    }
+
+    .rating {
+      color: #ffd700; /* Gold */
+      font-size: 1.1rem;
+    }
+
+    tfoot {
+      background-color: #f9f9f9;
+      font-weight: 600;
+      color: var(--text-light);
+    }
+
+    tfoot td {
+      border-bottom: none;
+      text-align: center;
+      padding-top: 1.5rem;
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--ocean-blue);
+      color: var(--white);
+      text-align: center;
+      padding: 3rem 2rem;
+      margin-top: auto;
+    }
+
+    .footer-content {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .footer-content p {
+      margin-bottom: 1.5rem;
+      opacity: 0.9;
+    }
+
+    .social-icons {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .social-icons a {
+      color: var(--white);
+      font-size: 1.5rem;
+      transition: transform 0.3s ease, color 0.3s ease;
+    }
+
+    .social-icons a:hover {
+      transform: scale(1.2);
+      color: var(--sand-beige);
+    }
+
+    .copyright {
+      font-size: 0.9rem;
+      opacity: 0.7;
+      border-top: 1px solid rgba(255,255,255,0.2);
+      padding-top: 1rem;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      nav {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      header.page-header h1 {
+        font-size: 2.5rem;
+      }
+      .table-container {
+        padding: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <a href="index.html" class="logo"><i class="fa-solid fa-water"></i> Taghazout Guide</a>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="lieux.html" class="active">Lieux</a></li>
+      <li><a href="reservation.html">Reservation</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Page Header -->
+  <header class="page-header">
+    <h1>Top Places to Visit</h1>
+    <p>Discover the hidden gems and famous spots.</p>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <section class="table-container">
+      <h2>Explore Taghazout</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Image</th>
+            <th>Place Name</th>
+            <th>Description</th>
+            <th>Rating</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><img src="https://images.unsplash.com/photo-1502680390469-be75c86b636f?q=80&w=2070&auto=format&fit=crop" alt="Anchor Point"></td>
+            <td class="place-name">Anchor Point</td>
+            <td>World-famous right-hand point break. Perfect for advanced surfers looking for long, powerful rides.</td>
+            <td class="rating">
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+            </td>
+          </tr>
+          <tr>
+            <td><img src="https://images.unsplash.com/photo-1549880181-56a44cf4a9a1?q=80&w=2070&auto=format&fit=crop" alt="Paradise Valley"></td>
+            <td class="place-name">Paradise Valley</td>
+            <td>Stunning oasis just a short drive from Taghazout, featuring natural rock pools, palm trees, and hiking trails.</td>
+            <td class="rating">
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star-half-stroke"></i>
+            </td>
+          </tr>
+          <tr>
+            <td><img src="https://images.unsplash.com/photo-1520116468816-95b69f847357?q=80&w=2069&auto=format&fit=crop" alt="Taghazout Beach"></td>
+            <td class="place-name">Taghazout Beach</td>
+            <td>The main central beach perfect for swimming, relaxing by the ocean, and catching spectacular sunsets.</td>
+            <td class="rating">
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-regular fa-star"></i>
+            </td>
+          </tr>
+          <tr>
+            <td><img src="https://images.unsplash.com/photo-1616782522776-6515ddc350ea?q=80&w=2070&auto=format&fit=crop" alt="Imourane Beach"></td>
+            <td class="place-name">Imourane Beach (Devil's Rock)</td>
+            <td>A vast, sandy beach ideal for beginner surfers and families. Includes the famous Devil's Rock point.</td>
+            <td class="rating">
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star-half-stroke"></i>
+            </td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="4">Plus many more secret spots waiting to be discovered!</td>
+          </tr>
+        </tfoot>
+      </table>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <p>Discover the beauty, waves, and culture of Morocco's finest coastal gem.</p>
+      <div class="social-icons">
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="#"><i class="fa-brands fa-youtube"></i></a>
+      </div>
+      <div class="copyright">
+        &copy; 2026 Taghazout Tourist Guide. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

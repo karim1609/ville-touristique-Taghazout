@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome to Taghazout | Tourist Guide</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* CSS variables */
+    :root {
+      --ocean-blue: #0077b6;
+      --ocean-light: #00b4d8;
+      --sand-beige: #f1e3d3;
+      --sand-dark: #d4a373;
+      --white: #ffffff;
+      --text-dark: #333333;
+      --text-light: #777777;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background-color: var(--white);
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    /* Navbar */
+    nav {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      background-color: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 5%;
+      transition: all 0.3s ease;
+    }
+
+    nav .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--ocean-blue);
+      text-decoration: none;
+      letter-spacing: 1px;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-weight: 600;
+      position: relative;
+      padding: 0.5rem 0;
+      transition: color 0.3s ease;
+    }
+
+    nav ul li a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background-color: var(--ocean-blue);
+      transition: width 0.3s ease;
+    }
+
+    nav ul li a:hover {
+      color: var(--ocean-blue);
+    }
+
+    nav ul li a:hover::after, nav ul li a.active::after {
+      width: 100%;
+    }
+
+    /* Hero Section */
+    .hero {
+      height: 100vh;
+      background: linear-gradient(rgba(0, 5, 20, 0.5), rgba(0, 5, 20, 0.5)), url('https://images.unsplash.com/photo-1596700078712-1d5db7576569?q=80&w=2070&auto=format&fit=crop') no-repeat center center/cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--white);
+      padding: 0 20px;
+    }
+
+    .hero-content {
+      animation: fadeIn 1.5s ease-out;
+    }
+
+    .hero h1 {
+      font-size: 4rem;
+      margin-bottom: 1rem;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    }
+
+    .hero p {
+      font-size: 1.5rem;
+      margin-bottom: 2rem;
+      font-weight: 300;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 30px;
+      background-color: var(--ocean-blue);
+      color: var(--white);
+      text-decoration: none;
+      border-radius: 30px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0, 119, 182, 0.4);
+    }
+
+    .btn:hover {
+      background-color: var(--ocean-light);
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(0, 119, 182, 0.6);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 3rem;
+      animation: slideUp 1s ease-out forwards;
+      opacity: 0;
+      animation-delay: 0.3s;
+    }
+
+    /* Article */
+    article {
+      background: var(--white);
+      padding: 3rem;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    }
+
+    article h2 {
+      color: var(--ocean-blue);
+      margin-bottom: 1.5rem;
+      font-size: 2.5rem;
+    }
+
+    article p {
+      margin-bottom: 1.5rem;
+      font-size: 1.1rem;
+      color: var(--text-light);
+      line-height: 1.8;
+    }
+
+    article img {
+      width: 100%;
+      border-radius: 15px;
+      margin-top: 2rem;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+    }
+
+    article img:hover {
+      transform: scale(1.02);
+    }
+
+    /* Aside */
+    aside {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .card {
+      background: var(--sand-beige);
+      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border-left: 5px solid var(--sand-dark);
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    }
+
+    .card h3 {
+      color: var(--ocean-blue);
+      margin-bottom: 1rem;
+      font-size: 1.3rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card ul {
+      list-style-position: inside;
+      color: var(--text-dark);
+    }
+
+    .card ul li {
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--ocean-blue);
+      color: var(--white);
+      text-align: center;
+      padding: 3rem 2rem;
+      margin-top: 2rem;
+    }
+
+    .footer-content {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .footer-content p {
+      margin-bottom: 1.5rem;
+      opacity: 0.9;
+    }
+
+    .social-icons {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .social-icons a {
+      color: var(--white);
+      font-size: 1.5rem;
+      transition: transform 0.3s ease, color 0.3s ease;
+    }
+
+    .social-icons a:hover {
+      transform: scale(1.2);
+      color: var(--sand-beige);
+    }
+
+    .copyright {
+      font-size: 0.9rem;
+      opacity: 0.7;
+      border-top: 1px solid rgba(255,255,255,0.2);
+      padding-top: 1rem;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .hero h1 {
+        font-size: 3rem;
+      }
+
+      nav {
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header & Hero -->
+  <header class="hero">
+    <div class="hero-content">
+      <h1>Welcome to Taghazout</h1>
+      <p>Surf, Relax, Explore</p>
+      <a href="lieux.html" class="btn">Discover More</a>
+    </div>
+  </header>
+
+  <!-- Navbar -->
+  <nav>
+    <a href="index.html" class="logo"><i class="fa-solid fa-water"></i> Taghazout Guide</a>
+    <ul>
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="lieux.html">Lieux</a></li>
+      <li><a href="reservation.html">Reservation</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="container">
+    <div class="main-grid">
+      <!-- Article -->
+      <section>
+        <article>
+          <h2>The Magic of Taghazout</h2>
+          <p>Once a small fishing village, Taghazout is now Morocco's premier surfing destination. Nestled on the Atlantic coast just north of Agadir, this vibrant town offers an unparalleled mix of authentic Moroccan culture and laid-back surf lifestyle.</p>
+          <p>With its world-class waves, year-round sunshine, and mesmerizing ocean vibes, Taghazout attracts surfers and yogis from around the globe. Spend your days riding the legendary Anchor Point, practicing sunset yoga on the beach, and your evenings wandering through blue-and-white alleyways filled with colorful cafes and surf shops.</p>
+          <img src="https://images.unsplash.com/photo-1542317148-8b4dbec5f1bc?q=80&w=2076&auto=format&fit=crop" alt="Taghazout Surfing">
+        </article>
+      </section>
+
+      <!-- Aside Tips -->
+      <aside>
+        <div class="card">
+          <h3><i class="fa-regular fa-calendar-check"></i> Best Time to Visit</h3>
+          <p>September to April offers the most consistent swells for surfing. Summer is perfect for swimming and relaxation.</p>
+        </div>
+        
+        <div class="card">
+          <h3><i class="fa-solid fa-water"></i> Famous Surf Spots</h3>
+          <ul>
+            <li>Anchor Point</li>
+            <li>Killer Point</li>
+            <li>Boilers</li>
+            <li>Hash Point</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3><i class="fa-solid fa-utensils"></i> Local Food</h3>
+          <ul>
+            <li>Fish Tagine</li>
+            <li>Moroccan Mint Tea</li>
+            <li>Amlou (Almond paste)</li>
+            <li>Fresh Seafood</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <p>Discover the beauty, waves, and culture of Morocco's finest coastal gem.</p>
+      <div class="social-icons">
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="#"><i class="fa-brands fa-youtube"></i></a>
+      </div>
+      <div class="copyright">
+        &copy; 2026 Taghazout Tourist Guide. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
